@@ -1,0 +1,29 @@
+URL FORMAT DIAGNOSIS
+Total records: 235795
+
+Label counts:
+label
+0    100945
+1    134850
+Name: count, dtype: int64
+
+Trailing slash vs label:
+label                   0      1
+has_trailing_slash
+False               0.315  0.685
+True                1.000  0.000
+
+Query string vs label:
+label          0      1
+has_query
+False      0.413  0.587
+True       1.000  0.000
+
+URL length vs label:
+label               0      1
+length_group
+(13.999, 24.0]  0.306  0.694
+(24.0, 27.0]    0.275  0.725
+(27.0, 30.0]    0.249  0.751
+(30.0, 37.0]    0.393  0.607
+(37.0, 6097.0]  0.920  0.080

@@ -1,0 +1,53 @@
+# Default experiment configuration. Every value can be overridden on the command line.
+seed: 42
+
+data:
+  # Raw PhiUSIIL file from the UCI repository (CC BY 4.0). Not shipped with this repo.
+  csv_path: data/raw/PhiUSIIL_Phishing_URL_Dataset.csv
+  format: phiusiil          # phiusiil | generic
+  limit: null               # read only the first N rows (quick runs)
+  split:
+    method: group           # group | time | brand
+    group_col: domain       # groups never straddle train/val/test
+    time_col: null          # used when method == time
+    fractions: [0.7, 0.15, 0.15]
+    heldout_brands: [github]  # used when method == brand (test brands unseen in training)
+  augment:                  # URL-level robustness augmentation, training positives only
+    copy_fraction: 0.3
+    homoglyph_prob: 0.15
+    subdomain_prob: 0.15
+    hyphen_prob: 0.15
+
+model:
+  mode: fused               # url_only | content_only | fused  (the ablation switch)
+  url:
+    kind: char              # char (from scratch, offline) | hf (pretrained encoder)
+    hf_name: null           # e.g. a small BERT-family checkpoint, when kind == hf
+    d_model: 128
+    n_heads: 4
+    n_layers: 3
+    max_len: 200
+  content:
+    kind: hash              # hash (from scratch, offline) | hf
+    hf_name: null
+    vocab_buckets: 30000
+    d_model: 128
+    n_heads: 4
+    n_layers: 2
+    max_len: 256
+  fusion_hidden: 128
+  dropout: 0.1
+
+train:
+  epochs: 10
+  batch_size: 8
+  lr: 3.0e-4
+  weight_decay: 0.01
+  warmup_ratio: 0.1
+  patience: 3               # early stopping on validation ROC-AUC
+  num_workers: 0
+
+eval:
+  target_recalls: [0.90, 0.95, 0.99]   # thresholds are chosen on validation, applied to test
+  target_fprs: [0.001, 0.01]
+  latency_runs: 100

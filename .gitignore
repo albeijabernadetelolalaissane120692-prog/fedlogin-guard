@@ -1,0 +1,46 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials.json
+
+# Editors and operating systems
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Raw datasets and backups
+data/raw/
+backups/*.tar.gz
+
+# Temporary files
+*.tmp
+*.log
+
+# Model checkpoints
+*.pt
+*.pth
+*.ckpt
+
+# Training artifacts
+*.log
+
+# Local backup copies
+*.backup
+*.memory-backup
+*.batch-backup
+dashboard/dashboard/app_backup.py
+
+# Unused duplicate extension folder
+extension/extension/extension/

@@ -1,0 +1,26 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FedLogin-Guard</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <main>
+    <h2>🛡️ FedLogin-Guard</h2>
+    <p class="subtitle">AI phishing URL checker</p>
+    <button id="scan">Check current website</button>
+    <div id="status">Ready to scan.</div>
+    <section id="result" hidden>
+      <h3 id="prediction"></h3>
+      <p id="probability"></p>
+      <p id="risk"></p>
+      <p id="disclaimer"></p>
+    </section>
+    <p class="footer">URL-only research prototype</p>
+  </main>
+  <script src="popup.js"></script>
+</body>
+</html>
